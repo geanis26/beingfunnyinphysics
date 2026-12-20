@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profil.nama }} // Personal Archive</title>
+    <!-- Font elegan ala era BFIAFL -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F4F4F0; /* Putih tulang / Off-white */
+            --text-color: #1A2238; /* Navy pekat */
+            --accent-color: #4A5B7C; /* Biru pudar */
+            --border-color: #1A2238;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Mono', monospace;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            border: 1.5px solid var(--border-color);
+            padding: 40px;
+            background-color: #FFFFFF;
+            box-shadow: 6px 6px 0px var(--text-color);
+        }
+
+        /* Header ala The 1975 Rectangle Box */
+        .box-label {
+            display: inline-block;
+            border: 1.5px solid var(--text-color);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+        }
+
+        .bio {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            border-left: 3px solid var(--text-color);
+            padding-left: 16px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .task-card {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .task-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 4px 4px 0px var(--text-color);
+        }
+
+        .task-meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+        }
+
+        .task-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .task-desc {
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--text-color);
+            padding-bottom: 2px;
+        }
+
+        .btn-link:hover {
+            background-color: var(--text-color);
+            color: #FFFFFF;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box-label">Archive // {{ profil.album_tema }}</div>
+        
+        <h1>{{ profil.nama }}</h1>
+        <p class="subtitle">{{ profil.jurusan }}</p>
+        
+        <p class="bio">"{{ profil.bio }}"</p>
+
+        <h2>Selected Works & Tugas</h2>
+        
+        {% for item in tugas %}
+        <div class="task-card">
+            <div class="task-meta">{{ item.matkul }}</div>
+            <div class="task-title">{{ item.judul }}</div>
+            <p class="task-desc">{{ item.deskripsi }}</p>
+            <a href="{{ item.link }}" target="_blank" class="btn-link">Lihat Detail →</a>
+        </div>
+        {% endfor %}
+
+        <footer>
+            Dibuat dengan Python Flask &amp; sedikit referensi The 1975.
+        </footer>
+    </div>
+
+</body>
+</html>
