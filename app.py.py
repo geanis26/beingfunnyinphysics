@@ -2,22 +2,22 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-# Data Diri
 profil = {
-    "nama": "Geanis", # Ganti dengan nama lengkapmu
-    "panggilan": "geanis26",
-    "jurusan": "Fisika - Universitas Pendidikan Indonesia",
-    "bio": "Mendokumentasikan perjalanan kuliah, kode Python, dan catatan kecil di antara ritme lagu The 1975.",
-    "album_tema": "Being Funny in a Foreign Language"
+    "nama_lengkap": "Geanis Putri Rengganis",
+    "judul_hero": "Hi, I'm Gea!",
+    "prodi": "Fisika",
+    "universitas": "Universitas Pendidikan Indonesia",
+    "nim": "2613249",
+    "badge": "ARCHIVE // Being Funny In Physics",
+    "foto": "foto.jpeg"
 }
 
-# Daftar Tugas / Proyek yang ingin di-upload
 daftar_tugas = [
     {
         "judul": "Tugas Algoritma & Pemrograman #1",
         "matkul": "Alpro",
         "deskripsi": "Pengolahan data menggunakan library NumPy dan Pandas.",
-        "link": "https://github.com/geanis26" # Nanti ganti ke link repo tugasmu
+        "link": "#"
     },
     {
         "judul": "Artikel Analisis Semantik & Metafora",
